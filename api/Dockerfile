@@ -288,6 +288,7 @@ COPY --from=sandbox-build / /sandbox-rootfs/
 COPY --from=package-builder /pkgs /sandbox-rootfs/pkgs
 COPY docker/build-rootfs-image.sh /usr/local/bin/build-rootfs-image.sh
 
+# /tmp del sandbox: 20m -> 256m (no hay variable de entorno para esto; el valor vive en sandbox.cfg).
 RUN sed -i -e '/^cgroup_mem_swap_max/d' -e 's/size=20m/size=256m/' /sandbox-rootfs/sandbox_api/config/sandbox.cfg \
     && bash /sandbox-rootfs/sandbox_api/guest-dns.sh --prepare-rootfs /sandbox-rootfs
 RUN chmod +x /usr/local/bin/build-rootfs-image.sh \
@@ -307,6 +308,7 @@ FROM sandbox-runner-base AS sandbox-runner
 
 COPY --from=sandbox-build / /sandbox-rootfs/
 
+# /tmp del sandbox: 20m -> 256m (no hay variable de entorno para esto; el valor vive en sandbox.cfg).
 RUN sed -i -e '/^cgroup_mem_swap_max/d' -e 's/size=20m/size=256m/' /sandbox-rootfs/sandbox_api/config/sandbox.cfg \
     && bash /sandbox-rootfs/sandbox_api/guest-dns.sh --prepare-rootfs /sandbox-rootfs
 
